@@ -1,17 +1,22 @@
 import requests
 import pandas as pd
 
-API_KEY = "c17c1933f4aa40fe106baf3036a03d0e"
+API_KEY = "pub_1a953d6801af438c9d814cae7fadf5b3"
 
 def fetch_market_news(topic):
 
-    url = f"https://gnews.io/api/v4/search?q={topic}&lang=en&apikey={"c17c1933f4aa40fe106baf3036a03d0e"}"
+    url = f"https://newsdata.io/api/1/news?apikey={API_KEY}&q={topic}&language=en"
 
     response = requests.get(url)
 
+    print(response.status_code)
+    print(response.text)
+
     data = response.json()
 
-    articles = data.get("articles", [])
+    print(data)
+
+    articles = data.get("results", [])
 
     news_data = []
 
@@ -19,7 +24,10 @@ def fetch_market_news(topic):
 
         news_data.append({
             "Title": article.get("title"),
-            "Source": article.get("source", {}).get("name")
+            "Source": str(article.get("source_id")),
+            "Published": article.get("pubDate"),
+            "URL": article.get("link")
         })
 
     return pd.DataFrame(news_data)
+    

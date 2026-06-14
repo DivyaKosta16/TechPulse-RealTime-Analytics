@@ -44,6 +44,8 @@ if st.button("Analyze Market"):
 
     news_df = fetch_market_news(topic)
 
+    st.write(news_df)
+
     if news_df.empty:
 
         st.warning("No news found")
@@ -52,7 +54,21 @@ if st.button("Analyze Market"):
 
         st.subheader("Live Market News")
 
-        st.dataframe(news_df)
+        st.header("🌐 Real-Time News API Integration")
+
+        st.success("Live news fetched from NewsData.io API")
+
+        st.info("Source: NewsData.io | Real-Time Technology News Feed")
+
+        st.dataframe(
+           news_df[["Title", "Source", "Published"]]
+   )
+
+        st.subheader("News Links")
+
+        for i, row in news_df.iterrows():
+            st.markdown(f"🔗 [{row['Title']}]({row['URL']})")  
+
 
         sentiments = []
 
@@ -215,7 +231,7 @@ if st.button("Analyze Market"):
 
         st.subheader("Search Analytics Dashboard")
 
-        title_text = " ".join(history_df["Title"].astype(str))
+        title_text = " ".join(history_df["Topic"].astype(str))
 
         search_keywords = [
             "AI", "Cybersecurity", "Cloud",
